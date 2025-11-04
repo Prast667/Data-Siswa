@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Manajemen Data Siswa</title>
+  <style>
+    /* === Reset & Base === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e9f0ff, #ffffff);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* === Header === */
+    header {
+      background-color: #004aad;
+      color: white;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 1.6rem;
+      letter-spacing: 0.5px;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* === Container === */
+    .container {
+      flex: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 40px;
+      align-items: flex-start;
+      justify-content: space-between;
+      animation: fadeIn 1s ease;
+    }
+
+    /* === Card Form === */
+    .form-card {
+      background-color: #fff;
+      padding: 25px;
+      width: 340px;
+      border-radius: 14px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-card h2 {
+      font-size: 1.3rem;
+      color: #222;
+      margin-bottom: 15px;
+      text-align: center;
+      border-bottom: 2px solid #004aad;
+      padding-bottom: 5px;
+    }
+
+    input[type="text"], input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #004aad;
+      box-shadow: 0 0 6px rgba(0, 74, 173, 0.3);
+    }
+
+    .btn-add {
+      width: 100%;
+      background-color: #004aad;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .btn-add:hover {
+      background-color: #003b8a;
+      transform: scale(1.03);
+    }
+
+    /* === Table === */
+    table {
+      width: 100%;
+      background-color: #fff;
+      border-collapse: collapse;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    th {
+      background-color: #004aad;
+      color: #fff;
+      text-transform: uppercase;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    td {
+      font-size: 14px;
+    }
+
+    tr:hover {
+      background-color: #f8faff;
+    }
+
+    /* === Buttons === */
+    .btn-edit, .btn-delete {
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .btn-edit {
+      background-color: #007bff;
+      color: white;
+    }
+    .btn-edit:hover {
+      background-color: #0069d9;
+    }
+
+    .btn-delete {
+      background-color: #dc3545;
+      color: white;
+    }
+    .btn-delete:hover {
+      background-color: #c82333;
+    }
+
+    /* === Footer === */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background-color: #f4f6fa;
+      font-size: 13px;
+      color: #666;
+    }
+
+    /* === Animation === */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        flex-direction: column;
+        padding: 20px;
+      }
+      .form-card, table {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <h1>📘 Manajemen Data Siswa</h1>
+    <nav>
+      <a href="#">Beranda</a>
+      <a href="#">Tentang</a>
+      <a href="#">Kontak</a>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <div class="container">
+    <!-- Form -->
+    <div class="form-card">
+      <h2>Tambah Data Baru</h2>
+      <form id="addForm">
+        <input type="text" id="name" placeholder="Nama Siswa" required>
+        <input type="number" id="age" placeholder="Umur" required>
+        <input type="text" id="className" placeholder="Kelas" required>
+        <button type="submit" class="btn-add">+ Tambah Data</button>
+      </form>
+    </div>
+
+    <!-- Table -->
+    <div style="flex: 1;">
+      <h2 style="margin-bottom: 10px;">📋 Daftar Siswa</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nama</th>
+            <th>Umur</th>
+            <th>Kelas</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="studentList">
+          <tr><td colspan="5" style="text-align:center;">Memuat data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © 2025 Project CRUD Siswa | Dibuat oleh Prastama Agung Yusuf Parameswara
+  </footer>
+
+  <script>
+    const studentList = document.getElementById("studentList");
+    const addForm = document.getElementById("addForm");
+
+    async function loadStudents() {
+      try {
+        const res = await fetch("/students");
+        const data = await res.json();
+        studentList.innerHTML = "";
+        if (data.length === 0) {
+          studentList.innerHTML = `<tr><td colspan="5" style="text-align:center;">Belum ada data siswa</td></tr>`;
+          return;
+        }
+
+        data.forEach(s => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${s._id}</td>
+            <td>${s.name}</td>
+            <td>${s.age}</td>
+            <td>${s.class}</td>
+            <td>
+              <button class="btn-edit">Edit</button>
+              <button class="btn-delete">Hapus</button>
+            </td>
+          `;
+
+          tr.querySelector(".btn-edit").onclick = async () => {
+            const name = prompt("Nama baru:", s.name);
+            const age = prompt("Umur baru:", s.age);
+            const className = prompt("Kelas baru:", s.class);
+            if (!name || !age || !className) return;
+
+            await fetch(`/students/${s._id}`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name, age, class: className })
+            });
+            loadStudents();
+          };
+
+          tr.querySelector(".btn-delete").onclick = async () => {
+            if (confirm("Yakin ingin menghapus siswa ini?")) {
+              await fetch(`/students/${s._id}`, { method: "DELETE" });
+              loadStudents();
+            }
+          };
+
+          studentList.appendChild(tr);
+        });
+      } catch (err) {
+        studentList.innerHTML = `<tr><td colspan="5" style="text-align:center;color:red;">Gagal memuat data</td></tr>`;
+      }
+    }
+
+    addForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const age = document.getElementById("age").value;
+      const className = document.getElementById("className").value;
+
+      await fetch("/students", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, age, class: className })
+      });
+
+      addForm.reset();
+      loadStudents();
+    });
+
+    loadStudents();
+  </script>
+
+</body>
+</html>
