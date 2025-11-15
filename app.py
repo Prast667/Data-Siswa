@@ -4,7 +4,7 @@ from pymongo import MongoClient
 
 app = Flask(__name__)
 
-client = MongoClient("mongodb+srv://prast766:tamajelek@datasiswa.qaft0qc.mongodb.net/?appName=DataSiswa")  # Sesuai docker-compose
+client = MongoClient("mongodb+srv://prast766:<pass>@datasiswa.qaft0qc.mongodb.net/?appName=DataSiswa")  # Sesuai docker-compose
 db = client["school"]
 students = db["students"]
 
